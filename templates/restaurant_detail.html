@@ -1,0 +1,95 @@
+{% extends 'base.html' %} {% block title %} restaurant_detail | RuangRasa {%
+endblock %} {% block content %}
+
+<!-- Restaurant Header -->
+<section class="pt-24 px-6 pb-12">
+  <div class="max-w-7xl mx-auto bg-white rounded-3xl shadow-sm overflow-hidden">
+    <div
+      class="h-64 bg-green-100 flex items-center justify-center overflow-hidden"
+    >
+      {% if restaurant.image %}
+      <img
+        src="{{ url_for('static', filename='uploads/' ~ restaurant.image) }}"
+        alt="{{ restaurant.name }}"
+        class="w-full h-full object-cover"
+      />
+      {% else %}
+      <i data-lucide="store" class="w-24 h-24 text-green-800"></i>
+      {% endif %}
+    </div>
+
+    <div class="p-8">
+      <span class="bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm">
+        {{ restaurant.category }}
+      </span>
+
+      <h1 class="text-4xl font-bold mt-5">{{ restaurant.name }}</h1>
+
+      <p class="text-gray-600 mt-4">{{ restaurant.address }}</p>
+
+      <div class="mt-5 flex items-center gap-2 text-gray-600">
+        <i data-lucide="clock" class="w-5 h-5"></i>
+        <span>{{ restaurant.open_hours }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Menu Section -->
+<section class="px-6 pb-20">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-3xl font-bold mb-8">Menu Available</h2>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for menu in menus %}
+      <div class="bg-white rounded-3xl p-6 shadow-sm">
+        <div
+          class="h-40 bg-green-50 rounded-2xl flex items-center justify-center mb-5 overflow-hidden"
+        >
+          {% if menu.image %}
+          <img
+            src="{{ url_for('static', filename='uploads/' ~ menu.image) }}"
+            alt="{{ menu.name }}"
+            class="w-full h-full object-cover"
+          />
+          {% else %}
+          <i data-lucide="utensils" class="w-14 h-14 text-green-800"></i>
+          {% endif %}
+        </div>
+
+        <div class="flex items-center justify-between">
+          <h3 class="text-2xl font-bold">{{ menu.name }}</h3>
+
+          <span
+            class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm"
+          >
+            {{ menu.category }}
+          </span>
+        </div>
+
+        <p class="text-gray-600 mt-3">{{ menu.description }}</p>
+
+        <div class="mt-6 flex items-center justify-between">
+          <span class="text-green-800 font-bold text-xl">
+            Rp{{ menu.price }}
+          </span>
+
+          <a
+            href="{{ url_for('add_to_cart', menu_id=menu.id) }}"
+            class="bg-green-800 text-white px-5 py-2 rounded-xl hover:bg-green-700 transition"
+          >
+            Add to Cart
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if menus|length == 0 %}
+    <div class="bg-white rounded-3xl p-10 text-center shadow-sm">
+      <p class="text-gray-500">Belum ada menu untuk restaurant ini.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

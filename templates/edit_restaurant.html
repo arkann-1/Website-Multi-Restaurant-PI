@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Restaurant | RuangRasa</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='src/output.css') }}" />
+  </head>
+
+  <body class="bg-gray-100 min-h-screen">
+    <section class="px-6 py-12">
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-sm p-8">
+        <h1 class="text-3xl font-bold text-gray-900">Edit Restaurant</h1>
+
+        <form method="POST" class="mt-8 space-y-6">
+          <div>
+            <label class="block mb-2 font-medium">Restaurant Name</label>
+            <input type="text" name="restaurant_name" value="{{ restaurant.name }}" class="w-full border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-green-700" />
+          </div>
+
+          <div>
+            <label class="block mb-2 font-medium">Category</label>
+            <select name="category" class="w-full border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-green-700">
+              <option value="Dessert" {% if restaurant.category == "Dessert" %}selected{% endif %}>Dessert</option>
+              <option value="Pizza" {% if restaurant.category == "Pizza" %}selected{% endif %}>Pizza</option>
+              <option value="Dimsum" {% if restaurant.category == "Dimsum" %}selected{% endif %}>Dimsum</option>
+              <option value="Chicken" {% if restaurant.category == "Chicken" %}selected{% endif %}>Chicken</option>
+              <option value="Coffee" {% if restaurant.category == "Coffee" %}selected{% endif %}>Coffee</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block mb-2 font-medium">Address</label>
+            <textarea name="address" rows="5" class="w-full border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-green-700 resize-none">{{ restaurant.address }}</textarea>
+          </div>
+
+          <div>
+            <label class="block mb-2 font-medium">Open Hours</label>
+            <input type="text" name="open_hours" value="{{ restaurant.open_hours }}" class="w-full border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-green-700" />
+          </div>
+
+          <div class="flex gap-4">
+            <button type="submit" class="bg-green-800 text-white px-8 py-4 rounded-2xl hover:bg-green-700 transition">
+              Save Changes
+            </button>
+
+            <a href="/dashboard" class="bg-gray-200 text-gray-800 px-8 py-4 rounded-2xl hover:bg-gray-300 transition">
+              Cancel
+            </a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,215 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Home | RuangRasa
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section Start -->
+<section class="pt-32 pb-20 px-6">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-2 items-center gap-12">
+    <!-- Left Content -->
+    <div>
+      <h1 class="text-5xl font-bold leading-tight text-gray-900">
+        Temukan Rasa Favoritmu dalam
+        <span class="text-green-800">Satu Ruang</span>
+      </h1>
+
+      <p class="mt-6 text-lg text-gray-600 leading-relaxed">
+        Jelajahi berbagai restoran UMKM, pesan makanan favoritmu, dan nikmati
+        pengalaman pemesanan yang lebih mudah dengan bantuan AI chatbot.
+      </p>
+
+      <div class="mt-8 flex gap-4">
+        <a
+          href="/restaurants"
+          class="bg-green-800 text-white px-6 py-3 rounded-xl hover:bg-green-700 transition duration-300"
+        >
+          Explore Restaurants
+        </a>
+
+        <a
+          href="#"
+          class="border border-green-800 text-green-800 px-6 py-3 rounded-xl hover:bg-green-800 hover:text-white transition duration-300"
+        >
+          Try Chatbot
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Content -->
+    <div class="relative">
+      <img
+        src="https://images.unsplash.com/photo-1504674900247-0877df9cc836"
+        alt="Food"
+        class="rounded-3xl shadow-xl"
+      />
+
+      <div
+        class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-lg"
+      >
+        <p class="font-semibold">🍕 999+ Menu</p>
+        <p class="text-sm text-gray-500">Available from local UMKM</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Hero Section END -->
+
+<!-- Recommendation Section Start -->
+<section class="py-20 px-6 bg-white">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex items-center justify-between mb-10">
+      <div>
+        <h2 class="text-4xl font-bold text-gray-900">
+          Recommended For You
+        </h2>
+        <p class="text-gray-600 mt-2">
+          Discover popular dishes from our partner restaurants.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Card 1 -->
+      <div
+        class="bg-gray-50 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1600891964092-4316c288032e"
+          class="h-60 w-full object-cover"
+        />
+
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold">Tenderloin Steak</h3>
+
+          <p class="text-gray-600 mt-2">
+            Steak tenderloin yang juicy dengan tingkat kematangan yang sempurna.
+          </p>
+
+          <div class="mt-5 flex items-center justify-between">
+            <span class="text-green-800 font-bold text-xl">Rp25.000</span>
+
+            <button
+              class="bg-green-800 text-white px-4 py-2 rounded-xl hover:bg-green-700 transition duration-300"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div
+        class="bg-gray-50 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1513104890138-7c749659a591"
+          class="h-60 w-full object-cover"
+        />
+
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold">Pepperoni Pizza</h3>
+
+          <p class="text-gray-600 mt-2">
+            Pizza otentik dengan topping pepperoni yang premium.
+          </p>
+
+          <div class="mt-5 flex items-center justify-between">
+            <span class="text-green-800 font-bold text-xl">Rp55.000</span>
+
+            <button
+              class="bg-green-800 text-white px-4 py-2 rounded-xl hover:bg-green-700 transition duration-300"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div
+        class="bg-gray-50 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085"
+          class="h-60 w-full object-cover"
+        />
+
+        <div class="p-6">
+          <h3 class="text-2xl font-semibold">Latte</h3>
+
+          <p class="text-gray-600 mt-2">
+            Kopi yang creamy dengan latte art yang indah.
+          </p>
+
+          <div class="mt-5 flex items-center justify-between">
+            <span class="text-green-800 font-bold text-xl">Rp18.000</span>
+
+            <button
+              class="bg-green-800 text-white px-4 py-2 rounded-xl hover:bg-green-700 transition duration-300"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Recommendation Section End -->
+
+<!-- Footer Start -->
+<footer class="bg-green-900 text-white py-14 px-6">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-10">
+    <div>
+      <h2 class="text-3xl font-bold">
+        Ruang<span class="text-green-300">Rasa</span>
+      </h2>
+
+      <p class="mt-4 text-gray-300 leading-relaxed">
+        Platform pemesanan makanan modern untuk membantu UMKM menjangkau lebih
+        banyak pelanggan.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-semibold mb-4">Navigation</h3>
+
+      <ul class="space-y-3 text-gray-300">
+        <li><a href="/" class="hover:text-white">Home</a></li>
+        <li><a href="/restaurants" class="hover:text-white">Restaurants</a></li>
+        <li><a href="/about" class="hover:text-white">About</a></li>
+        <li><a href="/contact" class="hover:text-white">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-semibold mb-4">Support</h3>
+
+      <ul class="space-y-3 text-gray-300">
+        <li><a href="#" class="hover:text-white">Help Center</a></li>
+        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+        <li><a href="#" class="hover:text-white">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-semibold mb-4">Contact</h3>
+
+      <ul class="space-y-3 text-gray-300">
+        <li>Email: ruangrasa@gmail.com</li>
+        <li>Phone: +62 812 5960 2767</li>
+        <li>Indonesia</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-green-800 mt-12 pt-6 text-center text-gray-400">
+    © 2026 RuangRasa. All rights reserved.
+  </div>
+</footer>
+<!-- Footer End -->
+
+{% endblock %}

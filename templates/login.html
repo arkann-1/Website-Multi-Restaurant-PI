@@ -1,0 +1,162 @@
+{% extends 'base.html' %} {% block title %} Login | RuangRasa {% endblock %} {%
+block content %}
+
+<!-- Login Section -->
+<section class="flex items-center justify-center min-h-screen px-6 py-24">
+  <div
+    class="w-full max-w-6xl bg-white rounded-3xl shadow-2xl overflow-hidden grid lg:grid-cols-2"
+  >
+    <!-- Left Side -->
+    <div
+      class="hidden lg:flex flex-col justify-center bg-green-800 text-white p-14"
+    >
+      <h1 class="text-5xl font-bold leading-tight">
+        Welcome to
+        <span class="text-green-200">RuangRasa</span>
+      </h1>
+
+      <p class="mt-6 text-lg leading-relaxed text-green-100">
+        Platform pemesanan makanan modern untuk membantu UMKM kuliner berkembang
+        secara digital.
+      </p>
+
+      <!-- Features -->
+      <div class="mt-10 space-y-5">
+        <div class="flex items-center gap-4">
+          <div
+            class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center"
+          >
+            <i data-lucide="store" class="w-6 h-6"></i>
+          </div>
+
+          <div>
+            <h3 class="font-semibold text-lg">Multi Restaurant</h3>
+
+            <p class="text-green-100 text-sm">
+              Kelola berbagai restoran dalam satu platform.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div
+            class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center"
+          >
+            <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+          </div>
+
+          <div>
+            <h3 class="font-semibold text-lg">Easy Ordering</h3>
+
+            <p class="text-green-100 text-sm">
+              Pemesanan makanan lebih cepat dan praktis.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div
+            class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center"
+          >
+            <i data-lucide="bot" class="w-6 h-6"></i>
+          </div>
+
+          <div>
+            <h3 class="font-semibold text-lg">AI Chatbot</h3>
+
+            <p class="text-green-100 text-sm">
+              Membantu pengguna menemukan makanan terbaik.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side -->
+    <div class="p-8 md:p-14">
+      <!-- Header -->
+      <div class="text-center">
+        <h2 class="text-4xl font-bold text-gray-900">Login Account</h2>
+
+        <p class="text-gray-500 mt-3">
+          Masuk untuk mulai menggunakan RuangRasa
+        </p>
+      </div>
+
+      <!-- Form Start -->
+
+      <form method="POST" class="mt-8 space-y-5">
+        <!-- Email -->
+        <div>
+          <label class="block mb-2 font-medium"> Email </label>
+
+          <input
+            type="email"
+            name="email"
+            required
+            placeholder="Enter your email"
+            class="w-full border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-green-700"
+          />
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label class="block mb-2 font-medium"> Password </label>
+
+          <input
+            type="password"
+            name="password"
+            required
+            placeholder="Enter your password"
+            class="w-full border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-green-700"
+          />
+        </div>
+
+        <!-- Role -->
+        <div>
+          <label class="block mb-2 font-medium"> Login As </label>
+
+          <select
+            name="role"
+            class="w-full border border-gray-300 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-green-700"
+          >
+            <option value="owner">Owner</option>
+            <option value="customer">Customer</option>
+          </select>
+        </div>
+
+        <!-- Button -->
+        <button
+          type="submit"
+          class="w-full bg-green-800 text-white py-4 rounded-2xl hover:bg-green-700 transition duration-300"
+        >
+          Login
+        </button>
+
+        <!-- Remember -->
+        <div class="flex items-center justify-between">
+          <label class="flex items-center gap-2 text-gray-600">
+            <input type="checkbox" class="accent-green-700" />
+            Remember me
+          </label>
+
+          <a href="#" class="text-green-800 hover:underline">
+            Forgot Password?
+          </a>
+        </div>
+
+        <!-- Register -->
+        <p class="text-center text-gray-500">
+          Don't have an account?
+          <a
+            href="/register"
+            class="text-green-800 font-semibold hover:underline"
+          >
+            Register
+          </a>
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

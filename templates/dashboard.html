@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Owner Dashboard | RuangRasa</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='src/output.css') }}"
+    />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+  <body class="bg-gray-100 min-h-screen">
+    <div class="flex">
+      <!-- SIDEBAR -->
+      <aside
+        class="w-72 bg-green-900 text-white min-h-screen p-6 hidden lg:block"
+      >
+        <!-- Logo -->
+        <div>
+          <h1 class="text-3xl font-bold">
+            Ruang<span class="text-green-300">Rasa</span>
+          </h1>
+
+          <p class="text-green-100 mt-2 text-sm">Owner Dashboard</p>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="mt-12 space-y-3">
+          <a
+            href="#"
+            class="flex items-center gap-3 bg-green-800 px-4 py-3 rounded-xl"
+          >
+            <i data-lucide="layout-dashboard"></i>
+            Dashboard
+          </a>
+
+          <a
+            href="#restaurant-section"
+            class="flex items-center gap-3 hover:bg-green-800 px-4 py-3 rounded-xl transition"
+          >
+            <i data-lucide="store"></i>
+            Restaurant
+          </a>
+
+          <a
+            href="#menu-section"
+            class="flex items-center gap-3 hover:bg-green-800 px-4 py-3 rounded-xl transition"
+          >
+            <i data-lucide="utensils"></i>
+            Menu
+          </a>
+
+          <a
+            href="#orders-section"
+            class="flex items-center gap-3 hover:bg-green-800 px-4 py-3 rounded-xl transition"
+          >
+            <i data-lucide="shopping-bag"></i>
+            Orders
+          </a>
+
+          <a
+            href="/"
+            class="flex items-center gap-3 hover:bg-red-600 px-4 py-3 rounded-xl transition"
+          >
+            <i data-lucide="log-out"></i>
+            Exit
+          </a>
+        </nav>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-6 lg:p-10">
+        <!-- Header -->
+        <div
+          class="bg-white rounded-3xl shadow-sm p-8 flex items-center justify-between"
+        >
+          <div>
+            <h1 class="text-4xl font-bold text-gray-900">Welcome Owner 👋</h1>
+
+            <p class="text-gray-500 mt-2">
+              Manage your restaurant and menus easily.
+            </p>
+          </div>
+
+          <div
+            class="hidden md:flex w-16 h-16 rounded-2xl bg-green-100 items-center justify-center"
+          >
+            <i data-lucide="chef-hat" class="w-8 h-8 text-green-800"></i>
+          </div>
+        </div>
+
+        <!-- Statistics -->
+        <section class="grid md:grid-cols-2 xl:grid-cols-4 gap-6 mt-8">
+          <!-- Total Menu -->
+          <div class="bg-white p-6 rounded-3xl shadow-sm">
+            <div
+              class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center"
+            >
+              <i data-lucide="utensils" class="text-green-800"></i>
+            </div>
+
+            <h2 class="text-4xl font-bold mt-5">{{ menus|length }}</h2>
+
+            <p class="text-gray-500 mt-2">Total Menu</p>
+          </div>
+
+          <!-- Pending Orders -->
+          <div class="bg-white p-6 rounded-3xl shadow-sm">
+            <div
+              class="w-14 h-14 bg-yellow-100 rounded-2xl flex items-center justify-center"
+            >
+              <i data-lucide="clock-3" class="text-yellow-700"></i>
+            </div>
+
+            <h2 class="text-4xl font-bold mt-5">{{ pending_orders }}</h2>
+
+            <p class="text-gray-500 mt-2">Pending Orders</p>
+          </div>
+
+          <!-- Completed Orders -->
+          <div class="bg-white p-6 rounded-3xl shadow-sm">
+            <div
+              class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center"
+            >
+              <i data-lucide="check-circle" class="text-green-800"></i>
+            </div>
+
+            <h2 class="text-4xl font-bold mt-5">{{ completed_orders }}</h2>
+
+            <p class="text-gray-500 mt-2">Completed Orders</p>
+          </div>
+
+          <!-- Total Revenue -->
+          <div class="bg-white p-6 rounded-3xl shadow-sm">
+            <div
+              class="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center"
+            >
+              <i data-lucide="wallet" class="text-emerald-700"></i>
+            </div>
+
+            <h2 class="text-3xl font-bold mt-5">Rp{{ total_revenue }}</h2>
+
+            <p class="text-gray-500 mt-2">Total Revenue</p>
+          </div>
+        </section>
+
+        <!-- RESTAURANT FORM -->
+        {% if restaurant is none %}
+
+        <section
+          id="restaurant-section"
+          class="bg-white rounded-3xl shadow-sm p-8 mt-10"
+        >
+          <h2 class="text-3xl font-bold">Create Your Restaurant</h2>
+
+          <form
+            method="POST"
+            enctype="multipart/form-data"
+            class="grid md:grid-cols-2 gap-6 mt-8"
+          >
+            <input type="hidden" name="form_type" value="restaurant" />
+
+            <div>
+              <label class="block mb-2 font-medium"> Restaurant Name </label>
+
+              <input
+                type="text"
+                name="restaurant_name"
+                required
+                class="w-full border border-gray-300 rounded-2xl px-5 py-4"
+              />
+            </div>
+
+            <div>
+              <label class="block mb-2 font-medium"> Category </label>
+
+              <select
+                name="category"
+                class="w-full border border-gray-300 rounded-2xl px-5 py-4"
+              >
+                <option>Dessert</option>
+                <option>Pizza</option>
+                <option>Dimsum</option>
+                <option>Chicken</option>
+                <option>Coffee</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block mb-2 font-medium"> Address </label>
+
+              <textarea
+                name="address"
+                rows="4"
+                required
+                class="w-full border border-gray-300 rounded-2xl px-5 py-4 resize-none"
+              ></textarea>
+            </div>
+
+            <div>
+              <label class="block mb-2 font-medium"> Open Hours </label>
+
+              <input
+                type="text"
+                name="open_hours"
+                placeholder="08:00 - 22:00"
+                required
+                class="w-full border border-gray-300 rounded-2xl px-5 py-4"
+              />
+            </div>
+            <div>
+              <label class="block mb-2 font-medium">Restaurant Image</label>
+              <input
+                type="file"
+                name="restaurant_image"
+                accept="image/*"
+                class="w-full border border-gray-300 rounded-2xl px-5 py-4"
+              />
+            </div>
+            <div class="flex items-end">
+              <button class="bg-green-800 text-white px-8 py-4 rounded-2xl">
+                Save Restaurant
+              </button>
+            </div>
+          </form>
+        </section>
+
+        {% else %}
+
+        <!-- RESTAURANT -->
+        <section
+          id="restaurant-section"
+          class="bg-white rounded-3xl shadow-sm p-8 mt-10"
+        >
+          <h2 class="text-3xl font-bold">{{ restaurant.name }}</h2>
+
+          <p class="text-gray-500 mt-3">{{ restaurant.address }}</p>
+
+          <div class="mt-4 flex gap-4">
+            <span class="bg-green-100 text-green-800 px-4 py-2 rounded-full">
+              {{ restaurant.category }}
+            </span>
+
+            <span class="text-gray-600"> {{ restaurant.open_hours }} </span>
+          </div>
+
+          <div class="mt-6">
+            <a
+              href="{{ url_for('edit_restaurant', restaurant_id=restaurant.id) }}"
+              class="text-green-800 font-medium mr-5"
+            >
+              Edit Restaurant
+            </a>
+
+            <a
+              href="{{ url_for('delete_restaurant', restaurant_id=restaurant.id) }}"
+              class="text-red-600 font-medium"
+            >
+              Delete Restaurant
+            </a>
+          </div>
+        </section>
+
+        <!-- ADD MENU -->
+        <section
+          id="menu-section"
+          class="bg-white rounded-3xl shadow-sm p-8 mt-10"
+        >
+          <h2 class="text-3xl font-bold">Add Menu</h2>
+
+          <form
+            method="POST"
+            enctype="multipart/form-data"
+            class="grid md:grid-cols-2 gap-6 mt-8"
+          >
+            <input type="hidden" name="form_type" value="menu" />
+
+            <div>
+              <label class="block mb-2 font-medium"> Menu Name </label>
+
+              <input
+                type="text"
+                name="menu_name"
+                required
+                class="w-full border border-gray-300 rounded-2xl px-5 py-4"
+              />
+            </div>
+
+            <div>
+              <label class="block mb-2 font-medium"> Price </label>
+
+              <input
+                type="number"
+                name="price"
+                required
+                class="w-full border border-gray-300 rounded-2xl px-5 py-4"
+              />
+            </div>
+
+            <div>
+              <label class="block mb-2 font-medium"> Menu Category </label>
+
+              <select
+                name="menu_category"
+                class="w-full border border-gray-300 rounded-2xl px-5 py-4"
+              >
+                <option>Spicy</option>
+                <option>Chicken</option>
+                <option>Rice</option>
+                <option>Drink</option>
+                <option>Low Calorie</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block mb-2 font-medium"> Description </label>
+
+              <textarea
+                name="description"
+                rows="4"
+                required
+                class="w-full border border-gray-300 rounded-2xl px-5 py-4 resize-none"
+              ></textarea>
+            </div>
+
+            <div>
+              <label class="block mb-2 font-medium">Menu Image</label>
+
+              <input
+                type="file"
+                name="menu_image"
+                accept="image/*"
+                class="w-full border border-gray-300 rounded-2xl px-5 py-4"
+              />
+            </div>
+
+            <div>
+              <button class="bg-green-800 text-white px-8 py-4 rounded-2xl">
+                Add Menu
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- MENU LIST -->
+        <section class="bg-white rounded-3xl shadow-sm p-8 mt-10">
+          <h2 class="text-3xl font-bold">Menu List</h2>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+            {% for menu in menus %}
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200">
+              <h3 class="text-xl font-bold">{{ menu.name }}</h3>
+
+              <p class="text-gray-500 mt-2">{{ menu.description }}</p>
+
+              <div class="mt-4 flex justify-between">
+                <span class="text-green-800 font-bold">
+                  Rp{{ menu.price }}
+                </span>
+
+                <span
+                  class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm"
+                >
+                  {{ menu.category }}
+                </span>
+              </div>
+
+              <div class="mt-5">
+                <a
+                  href="{{ url_for('edit_menu', menu_id=menu.id) }}"
+                  class="text-green-800 font-medium mr-5"
+                >
+                  Edit Menu
+                </a>
+
+                <a
+                  href="{{ url_for('delete_menu', menu_id=menu.id) }}"
+                  class="text-red-600 font-medium"
+                >
+                  Delete Menu
+                </a>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </section>
+
+        {% endif %}
+
+        <!-- ORDERS -->
+        <section
+          id="orders-section"
+          class="bg-white rounded-3xl shadow-sm p-8 mt-10"
+        >
+          <h2 class="text-3xl font-bold">Incoming Orders</h2>
+
+          <p class="text-gray-500 mt-2">
+            Monitor pesanan customer untuk restaurant Anda.
+          </p>
+
+          {% if orders|length == 0 %}
+          <div class="mt-8 bg-gray-50 rounded-2xl p-8 text-center">
+            <h3 class="text-xl font-bold">Belum Ada Pesanan</h3>
+
+            <p class="text-gray-500 mt-2">
+              Pesanan customer akan muncul di sini.
+            </p>
+          </div>
+          {% endif %}
+
+          <div class="mt-8 space-y-6">
+            {% for order in orders %}
+            <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200">
+              <div
+                class="flex flex-col md:flex-row md:items-center md:justify-between gap-5"
+              >
+                <div>
+                  <div class="flex items-center gap-3">
+                    <h3 class="text-2xl font-bold">
+                      Order #{{ loop.revindex }}
+                    </h3>
+
+                    <span
+                      class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm"
+                    >
+                      {{ order.order_type }}
+                    </span>
+                  </div>
+
+                  <p class="text-gray-500 mt-3">
+                    Customer:
+                    <span class="font-semibold text-gray-800">
+                      {{ order.customer_name }}
+                    </span>
+                  </p>
+
+                  <p class="text-gray-500 mt-1">{{ order.created_at }}</p>
+
+                  <!-- ORDER ITEMS -->
+                  <div class="mt-4 space-y-2">
+                    {% for item in order["items"] %}
+                    <div
+                      class="flex items-center justify-between bg-white px-4 py-2 rounded-xl"
+                    >
+                      <div>
+                        <p class="font-medium">{{ item.menu_name }}</p>
+
+                        <p class="text-sm text-gray-500">
+                          Rp{{ item.menu_price }} x {{ item.quantity }}
+                        </p>
+                      </div>
+
+                      <p class="font-bold text-green-800">
+                        Rp{{ item.subtotal }}
+                      </p>
+                    </div>
+                    {% endfor %}
+                  </div>
+
+                  <div class="mt-3">
+                    <p class="text-sm text-gray-500 mb-2">Status</p>
+
+                    {% if order.status == "pending" %}
+                    <span
+                      class="inline-block bg-gray-200 text-gray-800 px-4 py-2 rounded-full text-sm font-medium"
+                    >
+                      Pending
+                    </span>
+                    {% elif order.status == "preparing" %}
+                    <span
+                      class="inline-block bg-yellow-100 text-yellow-700 px-4 py-2 rounded-full text-sm font-medium"
+                    >
+                      Preparing
+                    </span>
+                    {% elif order.status == "completed" %}
+                    <span
+                      class="inline-block bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-medium"
+                    >
+                      Completed
+                    </span>
+                    {% endif %}
+                  </div>
+                </div>
+
+                <div class="text-left md:text-right">
+                  <p class="text-sm text-gray-500">Total</p>
+
+                  <h3 class="text-3xl font-bold text-green-800">
+                    Rp{{ order.total_price }}
+                  </h3>
+
+                  <div class="mt-4 flex flex-wrap gap-2 md:justify-end">
+                    <a
+                      href="{{ url_for('update_order_status', order_id=order.id, status='pending') }}"
+                      class="px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300"
+                    >
+                      Pending
+                    </a>
+
+                    <a
+                      href="{{ url_for('update_order_status', order_id=order.id, status='preparing') }}"
+                      class="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600"
+                    >
+                      Preparing
+                    </a>
+
+                    <a
+                      href="{{ url_for('update_order_status', order_id=order.id, status='completed') }}"
+                      class="px-4 py-2 bg-green-800 text-white rounded-lg hover:bg-green-700"
+                    >
+                      Completed
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

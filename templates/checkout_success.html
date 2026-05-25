@@ -1,0 +1,166 @@
+{% extends 'base.html' %} {% block title %} Invoice | RuangRasa {% endblock %}
+{% block content %}
+
+<section class="px-6 pb-20" style="padding-top: 6rem">
+  <div class="max-w-3xl mx-auto">
+    <div class="bg-white rounded-3xl shadow-sm overflow-hidden">
+      <!-- Header -->
+      <div class="bg-green-800 text-white p-8 text-center">
+        <div
+          class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto"
+        >
+          <i data-lucide="check" class="w-9 h-9"></i>
+        </div>
+
+        <h1 class="text-4xl font-bold mt-4">Order Success</h1>
+
+        <p class="mt-2 text-green-100">
+          Simpan invoice ini sebagai bukti pesanan Anda.
+        </p>
+      </div>
+
+      <!-- Body -->
+      <div class="p-8">
+        <!-- Receipt Title -->
+        <div class="text-center border-b border-dashed border-gray-300 pb-6">
+          <h2 class="text-2xl font-bold">RuangRasa Receipt</h2>
+          <p class="text-gray-500 mt-1">Order #{{ order.id }}</p>
+        </div>
+
+        <!-- Info -->
+        <div class="grid sm:grid-cols-2 gap-5 mt-6">
+          <div>
+            <p class="text-sm text-gray-500">Tanggal</p>
+            <p class="font-semibold">{{ order.created_at }}</p>
+          </div>
+
+          <div>
+            <p class="text-sm text-gray-500">Restaurant</p>
+            <p class="font-semibold">{{ order.restaurant_name }}</p>
+          </div>
+
+          <div>
+            <p class="text-sm text-gray-500">Order Type</p>
+            <p class="font-semibold text-green-800">{{ order.order_type }}</p>
+          </div>
+
+          <div>
+            <p class="text-sm text-gray-500">Status</p>
+
+            {% if order.status == "pending" %}
+            <span
+              class="inline-block mt-1 bg-gray-200 text-gray-800 px-4 py-2 rounded-full text-sm font-medium"
+            >
+              Pending
+            </span>
+            {% elif order.status == "preparing" %}
+            <span
+              class="inline-block mt-1 bg-yellow-100 text-yellow-700 px-4 py-2 rounded-full text-sm font-medium"
+            >
+              Preparing
+            </span>
+            {% elif order.status == "completed" %}
+            <span
+              class="inline-block mt-1 bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-medium"
+            >
+              Completed
+            </span>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Items -->
+        <div class="mt-8 border-t border-dashed border-gray-300 pt-6">
+          <h3 class="text-xl font-bold mb-5">Detail Pesanan</h3>
+
+          <div class="space-y-4">
+            {% for item in order_items %}
+            <div
+              class="flex items-center justify-between gap-5 border-b border-gray-100 pb-4"
+            >
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-20 h-20 bg-green-50 rounded-xl overflow-hidden flex items-center justify-center shrink-0"
+                >
+                  {% if item.menu_image %}
+                  <img
+                    src="{{ url_for('static', filename='uploads/' ~ item.menu_image) }}"
+                    alt="{{ item.menu_name }}"
+                    class="w-full h-full object-cover"
+                  />
+                  {% else %}
+                  <i data-lucide="utensils" class="w-8 h-8 text-green-800"></i>
+                  {% endif %}
+                </div>
+
+                <div>
+                  <h3 class="font-semibold">{{ item.menu_name }}</h3>
+                  <p class="text-sm text-gray-500">
+                    Rp{{ item.menu_price }} x {{ item.quantity }}
+                  </p>
+                </div>
+              </div>
+
+              <p class="font-bold text-green-800">Rp{{ item.subtotal }}</p>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Total -->
+        <div
+          class="mt-8 border-t border-dashed border-gray-300 pt-6 flex items-center justify-between"
+        >
+          <h3 class="text-2xl font-bold">Total</h3>
+
+          <p class="text-3xl font-bold text-green-800">
+            Rp{{ order.total_price }}
+          </p>
+        </div>
+
+        <!-- Notes -->
+        <div class="mt-8 bg-green-50 rounded-2xl p-5">
+          <p class="font-semibold text-green-900">Catatan</p>
+          <p class="text-green-800 mt-2 text-sm leading-relaxed">
+            Tunjukkan invoice ini kepada pihak restaurant jika diperlukan. Anda
+            juga bisa memantau status pesanan melalui halaman My Orders.
+          </p>
+        </div>
+
+        <!-- Actions -->
+        <div class="mt-8 grid sm:grid-cols-4 gap-4">
+          <button
+            onclick="window.print()"
+            class="bg-gray-200 text-gray-800 py-3 rounded-xl hover:bg-gray-300 transition"
+          >
+            Print
+          </button>
+
+          <a
+            href="https://wa.me/6281259602767?text=Halo%20admin%20RuangRasa,%20saya%20ingin%20menanyakan%20pesanan%20saya%20dengan%20Order%20ID%20%23{{ order.id }}"
+            target="_blank"
+            class="text-center bg-green-600 text-white py-3 rounded-xl hover:bg-green-700 transition"
+          >
+            WhatsApp
+          </a>
+
+          <a
+            href="/my-orders"
+            class="text-center bg-white border border-green-800 text-green-800 py-3 rounded-xl hover:bg-green-50 transition"
+          >
+            My Orders
+          </a>
+
+          <a
+            href="/restaurants"
+            class="text-center bg-green-800 text-white py-3 rounded-xl hover:bg-green-700 transition"
+          >
+            Restaurants
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
